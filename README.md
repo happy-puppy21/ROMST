@@ -16,7 +16,7 @@ Logging is automatically saved to `checkpoint/log/` with timestamped filenames.
 The script supports multiple datasets. Prepare the following directories/files.
 
 1) BjTT
-- Structure (example):
+- Structure:
   - `mydatasets/BjTT/data/{1,2,3}/*.npy`
   - `mydatasets/BjTT/text/{1,2,3}/*.txt`
 - Prior matrix: `mydatasets/prior_matrix/BjTT_matrix_prior.npy`
@@ -28,10 +28,10 @@ The script supports multiple datasets. Prepare the following directories/files.
 - Prior matrix: `mydatasets/prior_matrix/Terra_matrix_prior.npy`
 
 3) PEMS04
-- Time series: `mydatasets/PEMS04/data.npy` (shape `[T, N, C>=1]`)
+- Time series: `mydatasets/PEMS04/data.npy` 
 - Prior matrix: `mydatasets/prior_matrix/PEMS04_matrix_prior.npy`
 
-4) GreenEarthNet (optional example)
+4) GreenEarthNet
 - Temporal: `mydatasets/GreenEarthNet/time_series.npy`
 - Image RGB sequence: `mydatasets/GreenEarthNet/image_rgb.npy`
 - Prior matrix: `mydatasets/prior_matrix/GreenEarthNet_matrix_prior.npy`
@@ -51,13 +51,13 @@ Run the two-stage pipeline with `train.py`. Key flags are shown below. Adjust pa
 
 - BjTT
 ```bash
-python train6.py \
+python train.py \
   --dataset BjTT \
   --data_dir mydatasets/BjTT \
   --prior_matrix_path mydatasets/prior_matrix \
   --seq_len 12 --pred_len 12 \
   --num_nodes 1260 \
-  --use_text --use_image \
+  --use_text True --use_image False\
   --pruning_ratio 0.3 --contrastive_weight 0.0001 \
   --batch_size 32 --epochs 100 \
   --device cuda --save_dir ./checkpoint
@@ -65,7 +65,7 @@ python train6.py \
 
 - Terra
 ```bash
-python train6.py \
+python train.py \
   --dataset Terra \
   --data_dir mydatasets/Terra \
   --time_series_path mydatasets/Terra/time_series/wind_daily.npy \
@@ -82,7 +82,7 @@ python train6.py \
 
 - PEMS04
 ```bash
-python train6.py \
+python train.py \
   --dataset PEMS04 \
   --data_dir mydatasets/PEMS04 \
   --prior_matrix_path mydatasets/prior_matrix \
@@ -93,14 +93,14 @@ python train6.py \
   --device cuda --save_dir ./checkpoint
 ```
 
-- GreenEarthNet (if prepared)
+- GreenEarthNet
 ```bash
-python train6.py \
+python train.py \
   --dataset GreenEarthNet \
   --data_dir mydatasets/GreenEarthNet \
   --prior_matrix_path mydatasets/prior_matrix \
   --seq_len 12 --pred_len 12 \
-  --use_image --use_text False \
+  --use_image True --use_text False \
   --contrastive_weight 0.001 \
   --batch_size 32 --epochs 100 \
   --device cuda --save_dir ./checkpoint
