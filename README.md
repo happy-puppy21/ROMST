@@ -87,6 +87,7 @@ python train.py \
   --data_dir mydatasets/PEMS04 \
   --prior_matrix_path mydatasets/prior_matrix \
   --seq_len 12 --pred_len 12 \
+  --num_nodes 307 \
   --use_image False --use_text False \
   --contrastive_weight 1 \
   --batch_size 32 --epochs 100 \
@@ -100,6 +101,7 @@ python train.py \
   --data_dir mydatasets/GreenEarthNet \
   --prior_matrix_path mydatasets/prior_matrix \
   --seq_len 12 --pred_len 12 \
+  --num_nodes 1024 \
   --use_image True --use_text False \
   --contrastive_weight 0.001 \
   --batch_size 32 --epochs 100 \
