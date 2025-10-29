@@ -115,7 +115,7 @@ Notes
 
 ## Outputs
 
-- Logs: `checkpoint/log/training_log_{dataset}_p{pruning_ratio}_c{contrastive_weight}.log`
+- Logs: `checkpoint/log/training_log_{dataset}_p{pruning_ratio}_c{contrastive_weight}_{YYYYMMDD_HHMMSS}.log`
 - Best checkpoints: `checkpoint/{dataset}/best_spatiotemporal_model_*.pth` and `checkpoint/{dataset}/best_multimodal_model_*.pth`
 - Segment summary: `checkpoint/results/two_stage_segments_{dataset}_aug_{contrastive_weight}_prune_{pruning_ratio}.csv`
 - Optional visualizations (enable with `--enable_reward_viz`):
